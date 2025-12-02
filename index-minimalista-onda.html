@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Style Men - Moda Masculina de Qualidade">
+    <meta name="theme-color" content="#FF4D94">
+    <title>Style Men - Moda Masculina</title>
+    <style>
+        /* ===== VARIÁVEIS CSS - SISTEMA DE DESIGN ===== */
+        :root {
+            /* Paleta de Cores Principal - Rosa */
+            --pink: #FF4D94;
+            --pink-soft: #FF85B8;
+            
+            /* Escala de Cinza para Texto */
+            --text-primary: #2a2a2a;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            
+            /* Fundos */
+            --bg-light: #ffffff;
+            --bg-beige: #f9f7f5;
+            
+            /* Tipografia do Sistema */
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --font-serif: Georgia, 'Times New Roman', serif;
+            
+            /* Espaçamento */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Transições */
+            --duration-fast: 150ms;
+            --duration-normal: 300ms;
+            --duration-slow: 600ms;
+            --easing: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== RESET E FUNDAÇÃO ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-beige);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== ANIMAÇÕES PRECISAS ===== */
+        @keyframes shimmerWave {
+            0% {
+                transform: translateX(-200%);
+                opacity: 0;
+            }
+            25% {
+                opacity: 0.18;
+            }
+            50% {
+                opacity: 0.22;
+                transform: translateX(0);
+            }
+            75% {
+                opacity: 0.18;
+            }
+            100% {
+                transform: translateX(200%);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Respeitar preferência de movimento reduzido do usuário */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* ===== SEÇÃO ONDA - COMPONENTE PRINCIPAL ===== */
+        /* 
+         * Técnica de Efeito Brilho:
+         * - SVG wave com preenchimento rosa sólido
+         * - Overlay com gradiente linear branco translúcido
+         * - Animação shimmerWave: luz percorre horizontalmente 10s
+         * - Blur(25px) cria efeito etéreo sem parecer sombra
+         * - Opacidade dinâmica (0-0.22) para subtileza
+         */
+        .wave-section {
+            position: relative;
+            width: 100%;
+            height: 140px;
+            background: var(--bg-light);
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .wave-svg-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .wave-svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-fill {
+            fill: var(--pink);
+            transition: fill var(--duration-normal) var(--easing);
+        }
+
+        /* Camada de brilho que percorre a onda */
+        .wave-shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.22) 30%,
+                rgba(255, 255, 255, 0.18) 50%,
+                rgba(255, 255, 255, 0.22) 70%,
+                transparent 100%
+            );
+            filter: blur(25px);
+            animation: shimmerWave 10s ease-in-out infinite;
+        }
+
+        /* Sombra sutil - não pareça cartão */
+        .wave-shadow {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.04), transparent);
+            filter: blur(1px);
+        }
+
+        /* ===== CONTAINER DE CONTEÚDO ===== */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+            text-align: center;
+        }
+
+        /* ===== LOGO CIRCULAR ===== */
+        .logo-wrapper {
+            margin-bottom: var(--spacing-lg);
+            animation: scaleIn var(--duration-slow) var(--easing);
+            animation-delay: 100ms;
+            animation-fill-mode: both;
+        }
+
+        .logo-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 2px solid var(--pink);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 77, 148, 0.15);
+            transition: transform var(--duration-normal) var(--easing),
+                        box-shadow var(--duration-normal) var(--easing);
+        }
+
+        .logo-circle:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(255, 77, 148, 0.22);
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== TIPOGRAFIA ===== */
+        h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.5px;
+            animation: fadeInDown var(--duration-slow) var(--easing);
+            animation-delay: 200ms;
+            animation-fill-mode: both;
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: var(--spacing-md);
+            letter-spacing: 0.3px;
+            animation: fadeInUp var(--duration-slow) var(--easing);
+            animation-delay: 300ms;
+            animation-fill-mode: both;
+        }
+
+        .description {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 450px;
+            margin: 0 auto var(--spacing-xl);
+            line-height: 1.8;
+            font-weight: 400;
+            animation: fadeInUp var(--duration-slow) var(--easing);
+            animation-delay: 400ms;
+            animation-fill-mode: both;
+        }
+
+        /* ===== GRID DE AÇÕES ===== */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-xl) 0;
+        }
+
+        /* ===== BOTÕES DE AÇÃO ===== */
+        .action-btn {
+            padding: 0.95rem 1.5rem;
+            background: linear-gradient(135deg, var(--pink-soft), var(--pink));
+            color: var(--bg-light);
+            border: none;
+            border-radius: 6px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all var(--duration-normal) var(--easing);
+            animation: fadeInUp var(--duration-slow) var(--easing);
+            animation-fill-mode: both;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px rgba(255, 77, 148, 0.2);
+        }
+
+        .action-btn:nth-child(1) { animation-delay: 500ms; }
+        .action-btn:nth-child(2) { animation-delay: 600ms; }
+        .action-btn:nth-child(3) { animation-delay: 700ms; }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transition: left var(--duration-normal) var(--easing);
+            z-index: 1;
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .action-btn:hover,
+        .action-btn:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.3);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(255, 77, 148, 0.2);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            margin-top: var(--spacing-xl);
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-top: 1px solid rgba(42, 42, 42, 0.08);
+            font-size: 0.9rem;
+            color: var(--text-tertiary);
+            font-weight: 400;
+            animation: fadeInUp var(--duration-slow) var(--easing);
+            animation-delay: 800ms;
+            animation-fill-mode: both;
+        }
+
+        /* ===== ACESSIBILIDADE ===== */
+        .action-btn:focus,
+        a:focus {
+            outline: 2px solid var(--pink);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .wave-section {
+                height: 100px;
+            }
+
+            .container {
+                padding: var(--spacing-md) var(--spacing-md);
+            }
+
+            .logo-circle {
+                width: 100px;
+                height: 100px;
+                border-width: 2px;
+            }
+
+            h1 {
+                margin-bottom: 0.3rem;
+            }
+
+            .tagline {
+                margin-bottom: var(--spacing-md);
+            }
+
+            .description {
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .actions-grid {
+                gap: var(--spacing-sm);
+                grid-template-columns: 1fr;
+            }
+
+            .action-btn {
+                width: 100%;
+                padding: 0.9rem 1.25rem;
+                font-size: 0.95rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .wave-section {
+                height: 80px;
+            }
+
+            .container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 0.25rem;
+            }
+
+            .tagline {
+                font-size: 1rem;
+            }
+
+            .description {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            .logo-circle {
+                width: 90px;
+                height: 90px;
+                border-width: 2px;
+                margin-bottom: var(--spacing-md);
+            }
+
+            .actions-grid {
+                gap: var(--spacing-xs);
+            }
+
+            .action-btn {
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+                gap: 0.4rem;
+            }
+
+            footer {
+                font-size: 0.85rem;
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+        }
+
+        /* ===== COLOR SCHEME SUPORTE ===== */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #1a1a1a;
+            }
+
+            .wave-section {
+                background: #2a2a2a;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== SEÇÃO ONDA COM BRILHO ANIMADO ===== -->
+    <section class="wave-section" role="banner" aria-label="Seção decorativa com onda animada">
+        <div class="wave-svg-wrapper">
+            <svg class="wave-svg" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMid slice">
+                <!-- Onda suave - estilo Canva minimalista -->
+                <defs>
+                    <filter id="waveFilter">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" />
+                    </filter>
+                </defs>
+                <path class="wave-fill" d="M0,50 C120,30 240,70 360,50 C480,30 600,70 720,50 C840,30 960,70 1080,50 C1200,30 1320,70 1440,50 L1440,140 L0,140 Z" filter="url(#waveFilter)"></path>
+            </svg>
+            <!-- Camada de brilho que percorre a onda -->
+            <div class="wave-shine" aria-hidden="true"></div>
+            <!-- Sombra sutil para separação -->
+            <div class="wave-shadow" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main class="container">
+        <!-- Logo Circular -->
+        <div class="logo-wrapper">
+            <div class="logo-circle">
+                <img src="https://i.postimg.cc/NMR1ZRyN/Icarus.jpg" alt="Style Men - Logo da marca">
+            </div>
+        </div>
+
+        <!-- Título -->
+        <h1>Style Men</h1>
+
+        <!-- Tagline -->
+        <p class="tagline">Moda Masculina de Qualidade</p>
+
+        <!-- Descrição -->
+        <p class="description">
+            Explore nossa coleção de roupas premium. Conforto, estilo e qualidade em cada peça.
+        </p>
+
+        <!-- Grid de Ações -->
+        <nav class="actions-grid" aria-label="Links de contato e redes sociais">
+            <button class="action-btn" onclick="openWhatsApp()" aria-label="Enviar mensagem via WhatsApp">
+                <span>💬</span>
+                <span>WhatsApp</span>
+            </button>
+            <a href="https://instagram.com/stylemenoficial" class="action-btn" target="_blank" rel="noopener noreferrer" aria-label="Visitar Instagram">
+                <span>📷</span>
+                <span>Instagram</span>
+            </a>
+            <a href="https://facebook.com/stylemenoficial" class="action-btn" target="_blank" rel="noopener noreferrer" aria-label="Visitar Facebook">
+                <span>👍</span>
+                <span>Facebook</span>
+            </a>
+        </nav>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2025 Style Men - Moda Masculina. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        /**
+         * Função para abrir WhatsApp
+         * Encaminha usuário para conversa pré-preenchida
+         */
+        function openWhatsApp() {
+            const phoneNumber = '5583991816152';
+            const message = 'Olá! Gostaria de conhecer mais sobre os produtos Style Men.';
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+        }
+
+        /**
+         * Smooth scroll para links internos
+         */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        /**
+         * Verificar suporte para prefers-reduced-motion
+         * Se ativado no SO, as animações serão reduzidas via CSS
+         */
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        console.log('Movimento reduzido:', prefersReducedMotion ? 'ativado' : 'desativado');
+
+        /**
+         * Event listeners para melhor acessibilidade
+         */
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    this.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
